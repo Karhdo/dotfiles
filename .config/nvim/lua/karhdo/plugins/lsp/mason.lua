@@ -30,7 +30,9 @@ return {
 					-- Used by bashls for diagnostics.
 					'shellcheck',
 					-- JetBrains builds are EAP and stop starting (exit code 7) after a few months.
-					{ 'kotlin-lsp', auto_update = true },
+					-- Pinned while the Mason registry still lists the expired v263.7084.0
+					-- (auto_update would downgrade to it); back to auto_update once it moves on.
+					{ 'kotlin-lsp', version = 'kotlin-lsp/v271.2085.0' },
 				},
 				debounce_hours = 24,
 			},
