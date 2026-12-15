@@ -30,3 +30,14 @@ map('x', '<A-k>', ':m \'<-2<CR>gv=gv', { desc = 'Move selection up' })
 
 map('n', '<C-CR>', 'mzo<Esc>`z', { desc = 'Insert blank line below' })
 map('n', '<S-CR>', 'mzO<Esc>`z', { desc = 'Insert blank line above' })
+
+-- Copy the current file's path to the system clipboard
+local function yank_path(modifier)
+	return function()
+		local path = vim.fn.expand('%:' .. modifier)
+		vim.fn.setreg('+', path)
+		vim.notify('Copied ' .. path)
+	end
+end
+map('n', '<leader>yp', yank_path('.'), { desc = 'Copy relative file path' })
+map('n', '<leader>yP', yank_path('p'), { desc = 'Copy absolute file path' })

@@ -55,7 +55,7 @@ Follow these for every change under `.config/nvim/`; existing files are the refe
 - Right-hand sides: a Lua function, or `<Cmd>...<CR>` for an Ex command. Use `:` only when a range is needed (visual-mode `:m '>+1`), and say so in a comment.
 - Key notation: `<leader>`, `<localleader>`, `<C-x>`, `<A-x>`, `<S-x>`, `<CR>`, `<Cmd>`, `<BS>`, `<Space>`. Visual-mode maps use `x`, not `v` (`v` also hits select mode, i.e. snippet placeholders).
 - Before taking a key, check it is free (`:verbose map <key>`) and that it is not a prefix of an existing map. Give every new `<leader>` prefix a `group` label in `plugins/which-key.lua`.
-- Current prefixes: `<leader>b` buffers, `<leader>c` code / conflicts, `<leader>g` git review (codediff), `<leader>h` git hunks (gitsigns), `<leader>s` splits, `;` fzf-lua pickers. Git hunk keys are deliberately the same in gitsigns and codediff.
+- Current prefixes: `<leader>b` buffers, `<leader>c` code / conflicts, `<leader>g` git review (codediff), `<leader>h` git hunks (gitsigns), `<leader>s` splits, `<leader>y` yank file paths, `;` fzf-lua pickers. Git hunk keys are deliberately the same in gitsigns and codediff.
 
 **Autocommands**
 - Always in an augroup named `Karhdo<Name>` with `clear = true`; use `callback` functions, not `command` strings.

@@ -9,6 +9,7 @@ return {
 			{ '<leader>g', group = 'git review (codediff)' },
 			{ '<leader>h', group = 'git hunks (gitsigns)' },
 			{ '<leader>s', group = 'splits' },
+			{ '<leader>y', group = 'yank paths' },
 			{ ';', group = 'find (fzf-lua)' },
 		},
 	},
