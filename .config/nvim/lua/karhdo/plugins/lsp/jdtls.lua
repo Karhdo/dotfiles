@@ -1,7 +1,5 @@
--- Java LSP via nvim-jdtls (more complete than plain lspconfig jdtls: Lombok,
--- refactors). The server binary comes from Mason.
+-- Java LSP via nvim-jdtls (Lombok, refactors); the server comes from Mason.
 
----Home of the newest installed JDK matching `version` (e.g. '21', '25+').
 ---@param version string
 local function java_home(version)
 	return vim.trim(vim.fn.system({ '/usr/libexec/java_home', '-v', version }))
@@ -34,8 +32,7 @@ return {
 		local project_name = vim.fn.fnamemodify(root_dir or vim.fn.getcwd(), ':t')
 		local workspace_dir = vim.fn.stdpath('data') .. '/jdtls-workspace/' .. project_name
 
-		-- jdtls itself needs a newer JDK (1.63 requires 25) than the projects build with;
-		-- on an older one it exits with code 13. Projects and Gradle stay on 21.
+		-- jdtls needs JDK 25 (it exits with code 13 on older ones); projects stay on 21.
 		local server_java = java_home('25+') .. '/bin/java'
 		local project_jdk = java_home('21')
 
@@ -64,17 +61,12 @@ return {
 			settings = {
 				java = {
 					eclipse = { downloadSources = true },
-					-- Prefer Gradle (build.gradle.kts) over Maven when a repo ships both
 					import = {
 						gradle = { enabled = true, java = { home = project_jdk } },
 						maven = { enabled = false },
 					},
 					maven = { downloadSources = true },
 					signatureHelp = { enabled = true },
-					-- Parameter-name hints. jdtls defaults this to 'literals' (only
-					-- literal arguments); 'all' also annotates variables. Verified key
-					-- spelling and accepted values against the server jar's
-					-- InlayHintsParameterMode enum (NONE | LITERALS | ALL).
 					inlayHints = { parameterNames = { enabled = 'all' } },
 					contentProvider = { preferred = 'fernflower' },
 					completion = {
@@ -113,7 +105,6 @@ return {
 			jdtls.start_or_attach(config)
 		end
 
-		-- `ft = 'java'` loads this on the first Java buffer; the autocmd covers the rest.
 		vim.api.nvim_create_autocmd('FileType', {
 			group = vim.api.nvim_create_augroup('KarhdoJdtls', { clear = true }),
 			pattern = 'java',

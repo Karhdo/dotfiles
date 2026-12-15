@@ -1,8 +1,7 @@
--- Shared look-and-feel constants. Plugins `require` this instead of repeating
--- glyphs and borders, so a change here applies everywhere.
+-- Glyphs and borders shared by the plugin specs.
 return {
 	icons = {
-		-- Nerd Font v3 glyphs (v2-only codepoints render blank in WezTerm).
+		-- Nerd Font v3 only: v2 codepoints render blank in WezTerm.
 		diagnostics = {
 			error = ' ',
 			warn = ' ',

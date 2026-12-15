@@ -1,8 +1,6 @@
--- Indent guides with an animated current scope, smooth scrolling, LSP reference
--- highlights for the word under the cursor, and terminals: a docked one (<C-\>)
--- and floating lazygit (<localleader>gg) / lazydocker (<localleader>gd).
+-- Indent guides, smooth scrolling, word highlights and terminals (docked, lazygit, lazydocker).
 
--- Window navigation only in the docked terminal; the floating TUIs need these keys.
+-- Only the docked terminal: the floating TUIs need these keys.
 local docked_keys = {
 	hide = { [[<C-\>]], 'hide', mode = 't', desc = 'Hide terminal' },
 }
@@ -70,12 +68,10 @@ return {
 		indent = {
 			indent = { char = '┊' },
 			scope = { char = '┊' },
-			-- Plugin windows already have a non-empty buftype; markdown is the only real file left out.
 			filter = function(buf)
 				return vim.bo[buf].buftype == '' and vim.bo[buf].filetype ~= 'markdown'
 			end,
 		},
-		-- Scope textobjects (ii/ai) and jumps ([i/]i), as mini.indentscope had.
 		scope = { enabled = true },
 		scroll = { enabled = true },
 		words = { enabled = true },

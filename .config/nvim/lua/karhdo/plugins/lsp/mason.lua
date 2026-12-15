@@ -1,7 +1,7 @@
 -- Installs LSP servers and tools, and enables the installed servers.
 return {
 	'mason-org/mason-lspconfig.nvim',
-	-- Must run before the first buffer's FileType so its servers get enabled.
+	-- Must run before the first FileType so its servers get enabled.
 	event = { 'BufReadPre', 'BufNewFile' },
 	dependencies = {
 		{
@@ -20,27 +20,24 @@ return {
 		{
 			'WhoIsSethDaniel/mason-tool-installer.nvim',
 			opts = {
-				-- Keep in sync with conform's `formatters_by_ft` (formatting.lua)
-				-- and nvim-lint's `linters_by_ft` (linting.lua).
+				-- Keep in sync with formatting.lua and linting.lua.
 				ensure_installed = {
 					'stylua',
 					'prettierd',
 					'codespell',
 					'google-java-format',
 					'ktlint',
-					-- Not a formatter or linter here: bashls runs it for its diagnostics.
+					-- Used by bashls for diagnostics.
 					'shellcheck',
-					-- JetBrains' builds are EAP and refuse to start (exit code 7) a few
-					-- months after release, so keep it on the newest one.
+					-- JetBrains builds are EAP and stop starting (exit code 7) after a few months.
 					{ 'kotlin-lsp', auto_update = true },
 				},
-				debounce_hours = 24, -- Check for that update at most once a day
+				debounce_hours = 24,
 			},
 			config = function(_, opts)
 				local installer = require('mason-tool-installer')
 				installer.setup(opts)
-				-- Its startup check hangs off VimEnter, which has already passed when nvim
-				-- was started without a file and this loads on the first one opened.
+				-- Its startup check hangs off VimEnter, which has passed when nvim started without a file.
 				if vim.v.vim_did_enter == 1 then
 					installer.run_on_start()
 				end
@@ -70,7 +67,7 @@ return {
 			'texlab',
 			'marksman',
 		},
-		-- jdtls is started by nvim-jdtls (jdtls.lua), not mason-lspconfig.
+		-- jdtls is started by nvim-jdtls (jdtls.lua).
 		automatic_enable = {
 			exclude = { 'jdtls' },
 		},

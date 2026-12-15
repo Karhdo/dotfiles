@@ -5,7 +5,7 @@ if not vim.uv.fs_stat(lazypath) then
 		'clone',
 		'--filter=blob:none',
 		'https://github.com/folke/lazy.nvim.git',
-		'--branch=stable', -- latest stable release
+		'--branch=stable',
 		lazypath,
 	})
 end
@@ -15,7 +15,6 @@ require('lazy').setup({
 	{ import = 'karhdo.plugins' },
 	{ import = 'karhdo.plugins.lsp' },
 }, {
-	-- No plugin here needs luarocks packages; without this :checkhealth lazy
-	-- reports an error for the missing hererocks toolchain.
+	-- No plugin needs luarocks; without this :checkhealth lazy reports missing hererocks.
 	rocks = { enabled = false },
 })

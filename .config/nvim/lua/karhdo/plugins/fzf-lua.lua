@@ -1,8 +1,6 @@
 -- Fuzzy finder for files, grep, buffers and LSP lists.
 
--- Directories that must never show up in any picker. ';f' and ';s' pass
--- --no-ignore so .gitignore'd dotfiles stay searchable, which also drags in
--- dependencies and build output -- this list takes them back out.
+-- ;f and ;s pass --no-ignore so gitignored dotfiles stay searchable; these come back out.
 local ignore_dirs = {
 	'.git',
 	'node_modules',
@@ -29,7 +27,6 @@ local ignore_dirs = {
 	'.claude',
 }
 
--- Files no picker should list: lockfiles and binaries (DB dumps, archives, compiled output).
 local ignore_files = {
 	'*.lock',
 	'*-lock.json',
@@ -46,10 +43,8 @@ local ignore_files = {
 	'*.exe',
 }
 
--- Excluded inside fd/rg so they are never walked; fzf-lua's own
--- file_ignore_patterns would filter in Lua after the fact, which is the slow path.
+-- Excluded inside fd/rg; file_ignore_patterns would filter in Lua, the slow path.
 local fd_opts = { '--color=never', '--type f', '--type l', '--hidden', '--no-ignore' }
--- --max-filesize is not optional: --no-ignore drags in gitignored logs/dumps.
 local rg_opts = {
 	'--column',
 	'--line-number',
@@ -69,7 +64,7 @@ for _, glob in ipairs(ignore_files) do
 	table.insert(fd_opts, '--exclude \'' .. glob .. '\'')
 	table.insert(rg_opts, '--glob \'!' .. glob .. '\'')
 end
--- rg_opts must end with -e: fzf-lua appends the query right after it.
+-- fzf-lua appends the query right after -e.
 table.insert(rg_opts, '-e')
 
 local function picker(name)
@@ -80,14 +75,13 @@ end
 
 return {
 	'ibhagwan/fzf-lua',
-	cmd = 'FzfLua', -- LSP keymaps (core/lsp.lua) call :FzfLua
+	cmd = 'FzfLua',
 	keys = {
 		{ ';f', picker('files'), desc = 'Find files in cwd' },
 		{ ';r', picker('oldfiles'), desc = 'Find recent files' },
 		{ ';s', picker('live_grep'), desc = 'Find string in cwd' },
 		{ ';c', picker('grep_cword'), desc = 'Find word under cursor in cwd' },
 		{ ';b', picker('buffers'), desc = 'Find buffers' },
-		-- fzf has no normal mode, so Esc closes the picker; this reopens it with the same query.
 		{ ';;', picker('resume'), desc = 'Resume last picker' },
 	},
 	dependencies = { 'nvim-mini/mini.icons' },

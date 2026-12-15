@@ -8,10 +8,10 @@ end
 
 return {
 	'saghen/blink.cmp',
-	version = '1.*', -- Release tags ship the prebuilt Rust fuzzy matcher
+	version = '1.*',
 	event = 'InsertEnter',
 	dependencies = {
-		'rafamadriz/friendly-snippets', -- Read by blink's built-in snippet source
+		'rafamadriz/friendly-snippets',
 		'nvim-mini/mini.icons',
 	},
 	opts = {
@@ -19,9 +19,7 @@ return {
 			preset = 'none',
 			['<C-p>'] = { 'select_prev', 'fallback' },
 			['<C-n>'] = { 'select_next', 'fallback' },
-			-- Tab: accept the selected item -> jump to the next snippet placeholder ->
-			-- accept the Copilot suggestion -> insert a tab. Nothing is preselected, so
-			-- an open menu doesn't swallow Tab from Copilot.
+			-- Nothing is preselected, so an open menu does not swallow Tab from Copilot.
 			['<Tab>'] = { 'accept', 'snippet_forward', accept_copilot, 'fallback' },
 			['<S-Tab>'] = { 'snippet_backward', 'fallback' },
 			['<C-b>'] = { 'scroll_documentation_up', 'fallback' },
@@ -42,7 +40,6 @@ return {
 			menu = {
 				draw = {
 					columns = { { 'kind_icon' }, { 'label', 'label_description', gap = 1 }, { 'kind' }, { 'source_name' } },
-					-- Same glyphs as the navic winbar.
 					components = {
 						kind_icon = {
 							text = function(ctx)

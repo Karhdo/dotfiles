@@ -10,11 +10,10 @@ end
 
 return {
 	'SmiteshP/nvim-navic',
-	-- Before the first LspAttach, so auto_attach sees it.
 	event = { 'BufReadPre', 'BufNewFile' },
 	dependencies = { 'nvim-mini/mini.icons' },
 	opts = function()
-		-- Same symbols as the completion menu (blink-cmp.lua); navic wants a trailing space.
+		-- navic wants a trailing space after each icon.
 		local mini_icons = require('mini.icons')
 		local icons = {}
 		for _, kind in ipairs(mini_icons.list('lsp')) do
@@ -32,8 +31,7 @@ return {
 	config = function(_, opts)
 		require('nvim-navic').setup(opts)
 
-		-- Set per window on entry rather than refreshed on a timer, so codediff can clear
-		-- or title its own panes' winbars without being overwritten.
+		-- Set on entry, not on a timer, so codediff can set its own panes' winbars.
 		vim.api.nvim_create_autocmd('BufWinEnter', {
 			group = vim.api.nvim_create_augroup('KarhdoWinbar', { clear = true }),
 			callback = function()
@@ -43,7 +41,6 @@ return {
 				if is_file_window() then
 					vim.api.nvim_set_option_value('winbar', winbar, { scope = 'local' })
 				elseif vim.wo.winbar == winbar then
-					-- The window switched away from a file; leave other plugins' winbars alone.
 					vim.api.nvim_set_option_value('winbar', '', { scope = 'local' })
 				end
 			end,

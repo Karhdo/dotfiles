@@ -1,8 +1,6 @@
--- Per-server LSP config (vim.lsp.config). Servers are installed, updated and enabled by
--- Mason (mason.lua); keymaps and diagnostics live in core/lsp.lua.
+-- Per-server LSP config; Mason (mason.lua) installs and enables the servers.
 
--- ts_ls advertises textDocument/inlayHint but ships every hint category switched OFF,
--- so enabling hints on the client alone yields nothing.
+-- ts_ls ships every inlay hint category switched off.
 local ts_inlay_hints = {
 	includeInlayParameterNameHints = 'all',
 	includeInlayParameterNameHintsWhenArgumentMatchesName = false,
@@ -14,8 +12,7 @@ local ts_inlay_hints = {
 	includeInlayEnumMemberValueHints = true,
 }
 
--- Pyright only sees the `python` on PATH. Use the nearest `.venv` from the project root
--- up (monorepos keep one per service, or one at the repo root), else $VIRTUAL_ENV.
+-- Pyright only sees the python on PATH: use the nearest .venv (one per service in monorepos).
 local function use_project_venv(_, config)
 	local venv = vim.fs.find('.venv', { path = config.root_dir, upward = true, type = 'directory' })[1]
 		or vim.env.VIRTUAL_ENV
@@ -25,9 +22,7 @@ local function use_project_venv(_, config)
 	end
 end
 
--- The stock root_dir falls back to `.git` (Tailwind v4 needs no config file), which
--- started the server in every repo. Require a Tailwind/PostCSS config or a package.json
--- that depends on Tailwind (v4 always does).
+-- The stock root_dir falls back to .git and starts in every repo.
 local function tailwind_root_dir(bufnr, on_dir)
 	local fname = vim.api.nvim_buf_get_name(bufnr)
 	local markers = require('lspconfig.util').insert_package_json({
@@ -46,9 +41,8 @@ local function tailwind_root_dir(bufnr, on_dir)
 	end
 end
 
--- kotlin_lsp imports the project through a Gradle daemon (-Xmx8g). Daemons are built to
--- outlive their client, so each nvim session left one burning ~1000% CPU. Tag the server's
--- env with this nvim's pid (the daemon inherits it) and kill everything carrying it on quit.
+-- kotlin_lsp's Gradle daemon outlives nvim and keeps burning CPU, so tag it with
+-- this nvim's pid and kill it on quit.
 local kotlin_owner = tostring(vim.fn.getpid())
 
 local function kill_kotlin_processes()
@@ -70,23 +64,19 @@ local servers = {
 	pyright = {
 		settings = {
 			pyright = {
-				-- ruff sorts imports (the `I` rules); two organize-imports actions conflict.
+				-- ruff sorts imports.
 				disableOrganizeImports = true,
-				-- ruff already flags unused imports and variables (F401, F841).
 				disableTaggedHints = true,
 			},
 		},
 		before_init = use_project_venv,
 	},
-	-- Runs next to pyright for lint and import sorting; pyright's hover shows types and
-	-- docs, ruff's only rule descriptions.
 	ruff = {
 		on_attach = function(client)
 			client.server_capabilities.hoverProvider = false
 		end,
 	},
-	-- jsonls only validates when the client sends validate.enable (VS Code always does),
-	-- and ships no schemas of its own; validate and complete Avro schemas.
+	-- jsonls validates nothing unless validate.enable is sent.
 	jsonls = {
 		settings = {
 			json = {
@@ -98,16 +88,14 @@ local servers = {
 		},
 	},
 	tailwindcss = { root_dir = tailwind_root_dir },
-	-- Stock config only starts next to a postgres-language-server.jsonc. Fall back to the
-	-- git root so plain .sql files (e.g. Flyway migrations) still get syntax checks.
+	-- Fall back to the git root so plain .sql files get checked too.
 	postgres_lsp = {
 		root_markers = { 'postgres-language-server.jsonc', '.git' },
 		workspace_required = false,
 	},
 	kotlin_lsp = {
 		cmd_env = { NVIM_KOTLIN_LSP_OWNER = kotlin_owner },
-		-- Nvim's default (false) never force-stops on quit; a server busy indexing ignores
-		-- the polite shutdown. Kill it if it hasn't exited after 1s.
+		-- A server busy indexing ignores the polite shutdown on quit.
 		exit_timeout = 1000,
 	},
 }
@@ -120,8 +108,7 @@ return {
 		'antosha417/nvim-lsp-file-operations',
 	},
 	config = function()
-		-- Completion capabilities from blink.cmp, plus willRename/didRename so servers can
-		-- update imports when nvim-tree moves a file.
+		-- willRename/didRename let servers update imports when nvim-tree moves a file.
 		vim.lsp.config('*', {
 			capabilities = vim.tbl_deep_extend(
 				'force',

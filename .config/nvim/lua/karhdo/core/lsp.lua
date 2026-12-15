@@ -1,10 +1,8 @@
--- Server-agnostic LSP setup: buffer-local keymaps on attach and diagnostic
--- display. Per-server config lives in plugins/lsp/.
+-- LSP keymaps on attach and diagnostic display; per-server config is in plugins/lsp/.
 local styles = require('karhdo.core.styles')
 local icons = styles.icons.diagnostics
 
--- Floats are transparent (tokyonight), so without a border the hover and diagnostic
--- popups blend into the code under them. Thin and rounded, like the terminal floats.
+-- Floats are transparent, so they need a border to stand out from the code.
 local float_border = 'rounded'
 local hover_opts = { border = float_border, max_width = 100, max_height = 25 }
 
@@ -34,11 +32,7 @@ vim.api.nvim_create_autocmd('LspAttach', {
 			vim.diagnostic.jump({ count = 1, float = true })
 		end, 'Next diagnostic')
 
-		-- Inlay hints are off by default (they shift text and get noisy). The map is
-		-- deliberately NOT gated on client:supports_method('textDocument/inlayHint'):
-		-- jdtls registers that capability dynamically, well after LspAttach, so the
-		-- gate would read false for Java. Requests only go to servers that support
-		-- it, so the toggle is simply inert elsewhere.
+		-- Not gated on supports_method: jdtls registers inlay hints after LspAttach.
 		map('n', '<leader>ih', function()
 			local enabled = vim.lsp.inlay_hint.is_enabled({ bufnr = ev.buf })
 			vim.lsp.inlay_hint.enable(not enabled, { bufnr = ev.buf })
@@ -48,9 +42,7 @@ vim.api.nvim_create_autocmd('LspAttach', {
 
 local severity = vim.diagnostic.severity
 
--- Like Error Lens, show only the most severe diagnostic per line inline (pyright and ruff
--- often report the same problem); <leader>d shows them all. Diagnostics arrive per namespace
--- (one per server or linter), so gather every namespace's and draw them in our own.
+-- Show only the most severe diagnostic per line, across every server and linter.
 local virtual_text = vim.diagnostic.handlers.virtual_text
 local most_severe_ns = vim.api.nvim_create_namespace('KarhdoMostSevere')
 vim.diagnostic.handlers.virtual_text = {
@@ -77,8 +69,7 @@ vim.diagnostic.config({
 			[severity.INFO] = icons.info,
 			[severity.HINT] = icons.hint,
 		},
-		-- Error Lens look: tint the whole line (colors in tokyonight.lua). Hints are left
-		-- out; they mostly mark unused code, which is already dimmed.
+		-- Hints are left out: they mostly mark unused code, which is already dimmed.
 		linehl = {
 			[severity.ERROR] = 'DiagnosticLineError',
 			[severity.WARN] = 'DiagnosticLineWarn',

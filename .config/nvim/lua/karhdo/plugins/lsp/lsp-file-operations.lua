@@ -1,14 +1,13 @@
 -- Tell LSP servers about renames/moves done in nvim-tree so they fix imports.
 return {
 	'antosha417/nvim-lsp-file-operations',
-	lazy = true, -- Loaded by nvim-lspconfig (for its capabilities) and by nvim-tree
+	lazy = true,
 	opts = {},
 	config = function(_, opts)
 		local lfo = require('lsp-file-operations')
 		lfo.setup(opts)
 
-		-- The plugin's own nvim-tree hook is skipped unless nvim-tree loaded first, and it subscribes
-		-- again each time the tree reopens (duplicate LSP edits), so subscribe once when nvim-tree loads.
+		-- The plugin's own hook is skipped unless nvim-tree loaded first, and resubscribes on reopen.
 		vim.api.nvim_create_autocmd('User', {
 			group = vim.api.nvim_create_augroup('KarhdoLspFileOperations', { clear = true }),
 			pattern = 'LazyLoad',

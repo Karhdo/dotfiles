@@ -2,9 +2,8 @@
 return {
 	'nvim-mini/mini.icons',
 	version = '*',
-	lazy = true, -- Loaded by the plugins that require nvim-web-devicons
+	lazy = true,
 	init = function()
-		-- Plugins that only know nvim-web-devicons get mini.icons behind its API.
 		package.preload['nvim-web-devicons'] = function()
 			require('mini.icons').mock_nvim_web_devicons()
 			return package.loaded['nvim-web-devicons']

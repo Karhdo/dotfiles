@@ -1,5 +1,4 @@
--- Linters via nvim-lint. Keep the tools in sync with mason-tool-installer
--- (lsp/mason.lua).
+-- Linters via nvim-lint; keep the tools in sync with lsp/mason.lua.
 return {
 	'mfussenegger/nvim-lint',
 	event = { 'BufReadPre', 'BufNewFile' },
@@ -26,7 +25,6 @@ return {
 			markdown = { 'codespell' },
 		},
 	},
-	-- nvim-lint has no setup(); it is configured by assigning fields.
 	config = function(_, opts)
 		local lint = require('lint')
 		lint.linters_by_ft = opts.linters_by_ft

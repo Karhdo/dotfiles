@@ -1,10 +1,7 @@
--- Pull in the wezterm API.
 local wezterm = require("wezterm")
 
--- This will hold the configuration.
 local config = wezterm.config_builder()
 
--- use_ime uses the macOS input method editor for complex character input.
 config.use_ime = true
 
 config.font = wezterm.font("Hack Nerd Font Mono")
@@ -13,18 +10,11 @@ config.line_height = 1.125
 
 config.enable_tab_bar = false
 
--- config.window_decorations = "TITLE | RESIZE"
 config.window_decorations = "RESIZE"
 
 config.color_scheme = "Tokyo Night"
 
--- Background: render a wallpaper INSIDE the terminal with a dark overlay on top,
--- instead of relying on window transparency. This keeps the look consistent no
--- matter what app sits behind the window (transparency showed through and looked
--- messy over other apps). Opacity is 1.0 so nothing behind bleeds through.
---
--- Tweakables: image `brightness` (lower = darker wallpaper) and overlay `opacity`
--- (higher = darker, more text contrast). Swap `wallpaper` for any image you like.
+-- A wallpaper under a dark overlay instead of window transparency, which showed the apps behind.
 local function file_exists(path)
 	local f = io.open(path, "r")
 	if f then
@@ -34,8 +24,6 @@ local function file_exists(path)
 	return false
 end
 
--- Wallpaper bundled in this repo's images/ dir (the repo lives at
--- ~/Workplace/Karhdo/dotfiles and is stowed into $HOME).
 local wallpaper = wezterm.home_dir .. "/Workplace/Karhdo/dotfiles/images/wallpaper.jpg"
 
 config.window_background_opacity = 1.0
@@ -49,15 +37,13 @@ if file_exists(wallpaper) then
 			vertical_align = "Middle",
 		},
 		{
-			source = { Color = "#1a1b26" }, -- Tokyo Night bg, semi-opaque overlay
+			source = { Color = "#1a1b26" },
 			width = "100%",
 			height = "100%",
 			opacity = 0.96,
 		},
 	}
 end
--- If the wallpaper is missing (e.g. a fresh machine), we fall back to the solid
--- Tokyo Night background from color_scheme above — no transparency, no crash.
 
 config.keys = {
 	{ key = "Enter", mods = "SHIFT", action = wezterm.action({ SendString = "\x1b\r" }) },

@@ -10,7 +10,6 @@ autocmd('TextYankPost', {
 	end,
 })
 
--- Highlight matches only while typing a search, not after it.
 local search = augroup('SearchHighlight')
 
 autocmd('CmdlineEnter', {

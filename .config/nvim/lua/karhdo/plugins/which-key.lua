@@ -1,5 +1,4 @@
--- Popup listing the keys that can follow a prefix. Name every new <leader>
--- prefix here so the popup labels it.
+-- Popup listing the keys after a prefix; label every new <leader> prefix here.
 return {
 	'folke/which-key.nvim',
 	event = 'VeryLazy',

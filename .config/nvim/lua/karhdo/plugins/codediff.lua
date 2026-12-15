@@ -1,7 +1,4 @@
 -- VSCode-style diff review: changes, history, PRs and merge conflicts.
--- The native diff library downloads on first use (`:CodeDiff install!` to
--- reinstall). Inside a diff tab: ]h/[h hunks, ]f/[f files, -/<leader>hS stage
--- file, <leader>hs/hu/hr stage/unstage/discard hunk, t toggle layout, g? help.
 return {
 	'esmuellert/codediff.nvim',
 	cmd = 'CodeDiff',
@@ -13,13 +10,13 @@ return {
 	opts = {
 		diff = {
 			layout = 'side-by-side',
-			compute_moves = true, -- Highlight moved blocks like VSCode's showMoves
+			compute_moves = true,
 		},
 		explorer = {
 			view_mode = 'tree',
-			line_stats = { enabled = true }, -- +N -M per file and group
+			line_stats = { enabled = true },
 		},
-		-- Mirror the gitsigns hunk keys so the same muscle memory works in both.
+		-- Same hunk keys as gitsigns.
 		keymaps = {
 			view = {
 				next_hunk = { ']h', ']c' },

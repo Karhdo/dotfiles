@@ -1,4 +1,4 @@
--- Colorscheme. Loaded first so every other plugin picks up its highlights.
+-- Colorscheme, loaded first so other plugins pick up its highlights.
 local transparent = true
 
 return {
@@ -22,8 +22,7 @@ return {
 		end,
 		on_highlights = function(hl, c)
 			hl.DiagnosticUnnecessary = { fg = '#7882AD' }
-			-- Error Lens-style tint for lines with a diagnostic (linehl in core/lsp.lua),
-			-- fainter than the inline message's own background so that still stands out.
+			-- Fainter than the inline message's background so that still stands out.
 			local blend_bg = require('tokyonight.util').blend_bg
 			hl.DiagnosticLineError = { bg = blend_bg(c.error, 0.06) }
 			hl.DiagnosticLineWarn = { bg = blend_bg(c.warning, 0.06) }

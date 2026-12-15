@@ -8,8 +8,7 @@ return {
 		current_line_blame_opts = {
 			delay = 100,
 			virt_text_pos = 'eol',
-			-- eol virtual text is drawn in ascending priority, so going above the
-			-- diagnostics' default (4096) puts the blame after the error message.
+			-- Above the diagnostics (4096) so blame comes after the error message.
 			virt_text_priority = 5000,
 		},
 		on_attach = function(bufnr)
@@ -34,8 +33,7 @@ return {
 			map('x', '<leader>hs', function()
 				gs.stage_hunk(selected_lines())
 			end, 'Stage selected lines')
-			-- stage_hunk on an already-staged hunk unstages it (undo_stage_hunk is
-			-- deprecated), so this mirrors codediff's <leader>hu.
+			-- stage_hunk on a staged hunk unstages it (undo_stage_hunk is deprecated).
 			map('n', '<leader>hu', gs.stage_hunk, 'Unstage hunk')
 			map('n', '<leader>hr', gs.reset_hunk, 'Reset hunk')
 			map('x', '<leader>hr', function()
@@ -50,7 +48,6 @@ return {
 			end, 'Blame line')
 			map('n', '<leader>hB', gs.toggle_current_line_blame, 'Toggle line blame')
 
-			-- File diffs open in codediff for VSCode-style side-by-side views.
 			map('n', '<leader>hd', '<Cmd>CodeDiff file HEAD<CR>', 'Diff file against HEAD')
 			map('n', '<leader>hD', '<Cmd>CodeDiff file HEAD~1<CR>', 'Diff file against HEAD~1')
 
