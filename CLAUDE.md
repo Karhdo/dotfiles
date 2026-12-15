@@ -4,7 +4,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Repository purpose
 
-Personal dotfiles for macOS. Files are laid out so the repo root mirrors `$HOME`: `.zshrc`, `.tmux.conf`, `.wezterm.lua`, `.gitconfig`, and `.config/` at the top level are intended to be symlinked into the user's home directory.
+Personal dotfiles for macOS. Files are laid out so the repo root mirrors `$HOME`: `.zshrc`, `.tmux.conf`, `.wezterm.lua`, `.gitconfig` and the app folders under `.config/` are symlinked into the user's home directory.
+
+`~/.config` must be a **real directory**, created before the first `stow`, so stow links each app folder (`~/.config/nvim`, `~/.config/herdr`, …) instead of folding the whole of `~/.config` into one link to the repo. With a folded link, every app that writes to `~/.config` (gh tokens, Copilot auth, Karabiner backups) writes into the repo.
 
 `.stow-local-ignore` is present, indicating GNU Stow is the expected symlink tool (run from the repo root, targeting `$HOME`). The file excludes `README.md`, `.git`, and common noise from stowing.
 
@@ -21,7 +23,7 @@ Commits are GPG-signed via SSH key (`gpg.format = ssh`, `commit.gpgsign = true`)
 
 `~/.ssh/config` (outside the repo) routes `github` vs `github-spartan` hosts to different keys; remotes always use those SSH aliases, never HTTPS.
 
-Per-workspace `.envrc` files (loaded by `direnv`) give the `gh` CLI a distinct `GH_TOKEN` per account. They are tracked here under `Workplace/Karhdo/.envrc` and `Workplace/Spartan/.envrc` and hold no secrets: each reads its token from the macOS Keychain with `gh auth token --user <account>`, so both accounts must be logged in with `gh auth login`. Stow links the Spartan one; it skips `Workplace/Karhdo` because the stow directory lives there, so that link is made by hand: `ln -s dotfiles/Workplace/Karhdo/.envrc ~/Workplace/Karhdo/.envrc`. Run `direnv allow` in each workspace after changing either file.
+Per-workspace `.envrc` files (loaded by `direnv`) give the `gh` CLI a distinct `GH_TOKEN` per account. They are tracked here under `Workplace/Karhdo/.envrc` and `Workplace/Spartan/.envrc` and hold no secrets: each reads its token from the macOS Keychain with `gh auth token --user <account>`, so both accounts must be logged in with `gh auth login`. Stow links both. Run `direnv allow` in each workspace after changing either file.
 
 ### Neovim config (`.config/nvim/`)
 
@@ -70,8 +72,9 @@ Follow these for every change under `.config/nvim/`; existing files are the refe
 
 - Prompt: **starship** (`.config/starship.toml`).
 - Plugins sourced from `~/.zsh_custom/` (zsh-autosuggestions, zsh-syntax-highlighting) — these are not vendored in this repo.
-- FZF integrates with **fd** for file/dir discovery and **bat** for preview; theme options are read from `~/.fzf_tokyonight`.
+- FZF integrates with **fd** for file/dir discovery and **bat** for preview; theme options are read from `~/.config/fzf/tokyonight`.
 - `v` is an alias for `nvim` (Homebrew's `neovim`).
+- Secrets and machine-local exports go in `~/.zshrc.local` (untracked, mode 600), which `.zshrc` sources last.
 - Tool initializers chained via `eval`: `fnm` (Node), `zoxide`, `direnv`. Node version switches on `cd` via `--use-on-cd`.
 - Docker has no Docker Desktop: the engine runs in **Colima**'s VM (`colima start`/`stop`) and the Homebrew `docker` CLI talks to it. `DOCKER_HOST` points at `~/.colima/default/docker.sock` because Testcontainers ignores Docker contexts; `TESTCONTAINERS_DOCKER_SOCKET_OVERRIDE=/var/run/docker.sock` is the socket's path *inside* the VM. Colima only shares `$HOME` with the VM, so bind mounts from `/tmp` come up empty.
 
@@ -107,4 +110,5 @@ Nvim plugin lock: `.config/nvim/lazy-lock.json` — commit changes to this file 
 
 - When editing `.gitconfig`, remember the personal overrides live in an **untracked** `~/.gitconfig-karhdo`; don't assume a fresh clone will have the same identity behavior until that file is created and `direnv allow` has been run in each workspace.
 - `.stow-local-ignore` must stay in sync with any new top-level files/directories you don't want symlinked into `$HOME`.
-- The repo mixes two layouts: some configs sit at the repo root (`.zshrc`, `.tmux.conf`) while others live under `.config/` (XDG-style). Don't relocate files without checking how they'd resolve after `stow`.
+- The repo mixes two layouts: some configs sit at the repo root (`.zshrc`, `.tmux.conf`, `.wezterm.lua`, `.gitconfig*`) while others live under `.config/` (XDG-style). Put new configs under `.config/` when the app reads from there. Don't relocate files without checking how they'd resolve after `stow`.
+- Keep secrets out of tracked files, `.zshrc` included: the repo is public on GitHub.

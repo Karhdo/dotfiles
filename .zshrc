@@ -19,7 +19,7 @@ export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
 export FZF_ALT_C_COMMAND="$find_directories"
 export FZF_CTRL_R_OPTS="--no-preview"
 
-export FZF_DEFAULT_OPTS="$(paste -sd' ' ~/.fzf_tokyonight)"
+export FZF_DEFAULT_OPTS="$(paste -sd' ' ~/.config/fzf/tokyonight)"
 export FZF_DEFAULT_OPTS="$FZF_DEFAULT_OPTS --preview 'bat --color=always {}'"
 
 # Git: checkout branch using fzf
@@ -91,3 +91,6 @@ export PATH="/opt/homebrew/opt/libpq/bin:$PATH"
 # path inside the VM, which it mounts into its Ryuk cleanup container.
 export DOCKER_HOST="unix://$HOME/.colima/default/docker.sock"
 export TESTCONTAINERS_DOCKER_SOCKET_OVERRIDE=/var/run/docker.sock
+
+# Machine-local settings and secrets, kept out of this public repo
+[ -f ~/.zshrc.local ] && source ~/.zshrc.local

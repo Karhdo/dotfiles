@@ -47,6 +47,7 @@ brew bundle
 ### 4. Symlink the dotfiles
 
 ```bash
+mkdir -p ~/.config   # a real dir, so stow links each app folder instead of all of ~/.config
 stow -t ~ .
 ```
 
@@ -283,7 +284,7 @@ Configuration: [.zshrc](.zshrc).
 
 - Prompt: [starship](https://starship.rs/) — config at [.config/starship.toml](.config/starship.toml)
 - Plugins sourced from `~/.zsh_custom/`: [zsh-autosuggestions](https://github.com/zsh-users/zsh-autosuggestions), [zsh-syntax-highlighting](https://github.com/zsh-users/zsh-syntax-highlighting) (cloned in step 5)
-- Fuzzy finding: [fzf](https://github.com/junegunn/fzf) + [fd](https://github.com/sharkdp/fd) + [bat](https://github.com/sharkdp/bat) preview; theme from [.fzf_tokyonight](.fzf_tokyonight)
+- Fuzzy finding: [fzf](https://github.com/junegunn/fzf) + [fd](https://github.com/sharkdp/fd) + [bat](https://github.com/sharkdp/bat) preview; theme from [.config/fzf/tokyonight](.config/fzf/tokyonight)
 - Tool init: [fnm](https://github.com/Schniz/fnm) (Node, auto-switch on `cd`), [zoxide](https://github.com/ajeetdsouza/zoxide), [direnv](https://direnv.net/)
 - Font: [Nerd Fonts](https://github.com/ryanoasis/nerd-fonts) (Hack)
 

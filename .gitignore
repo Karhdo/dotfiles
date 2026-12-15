@@ -4,41 +4,10 @@
 # brew bundle lock (regenerated per machine)
 Brewfile.lock.json
 
-# Shell history / caches
-.zsh_history
-.zsh_sessions/
-.config/zsh/.zsh_history
-.config/zsh/.zcompdump-*
-
-# Secrets — DO NOT TRACK
-.config/gh/
-.config/github-copilot/
-
 # Claude Code local settings (machine-specific, not shared)
 .claude/settings.local.json
 
-# Local-only / machine state
-.config/jgit/
-.config/karabiner/
-
-# Third-party theme clones (see README for install instructions)
-.config/bat/bat-into-tokyonight/
-.config/bat/themes/tokyonight.nvim/
-.config/vercel-plugin
-
-# Package managers / app state
-configstore/
-yarn/
-spicetify/
-apps.json
-versions.json
-
-# Legacy/unused tool dirs
-iterm2/
-neofetch/
-tmux/plugins/
-
-# herdr: track the config only, not its logs and session state
+# herdr keeps logs, sockets and session state next to its config
 .config/herdr/*
 !.config/herdr/config.toml
 !.config/herdr/jump-attention.sh
