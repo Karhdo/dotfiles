@@ -40,6 +40,9 @@ vim.api.nvim_create_autocmd('LspAttach', {
 	end,
 })
 
+-- On by default since 0.12: cssls and tailwindcss would paint color swatches.
+vim.lsp.document_color.enable(false)
+
 local severity = vim.diagnostic.severity
 
 -- Show only the most severe diagnostic per line, across every server and linter.
