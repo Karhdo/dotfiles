@@ -37,3 +37,9 @@ versions.json
 iterm2/
 neofetch/
 tmux/plugins/
+
+# herdr: track the config only, not its logs and session state
+.config/herdr/*
+!.config/herdr/config.toml
+!.config/herdr/jump-attention.sh
+!.config/herdr/claude-notify.sh

@@ -10,6 +10,7 @@ Personal macOS dotfiles. The repo root mirrors `$HOME` and is symlinked with [GN
 - [Updating](#updating)
 - [Neovim](#neovim)
 - [Tmux](#tmux)
+- [herdr](#herdr)
 - [Lazygit](#lazygit)
 - [Docker](#docker)
 - [Git](#git)
@@ -162,7 +163,7 @@ Configuration: [.tmux.conf](.tmux.conf).
 
 - Prefix: **`C-t`** (remapped from default `C-b`)
 - Plugin manager: [tpm](https://github.com/tmux-plugins/tpm) at `~/.tmux/plugins/tpm/`
-- Reload config: `prefix + R` (or `prefix + r`)
+- Reload config: `prefix + R`
 
 | Key | Action |
 | --- | ------ |
@@ -176,21 +177,24 @@ Configuration: [.tmux.conf](.tmux.conf).
 
 tpm only honours the pin on a fresh install (its updater just runs `git pull`), so the local checkout also has its `origin` remote removed; `prefix + U` then fails for that plugin instead of upgrading it.
 
-### Claude Code popups
+## herdr
 
-[tmux-claude-hatch](https://github.com/craftzdog/tmux-claude-hatch) runs Claude Code in popups, started with `--dangerously-skip-permissions`.
+Configuration: [.config/herdr/config.toml](.config/herdr/config.toml).
+
+Claude Code runs in [herdr](https://herdr.dev), an agent multiplexer with a sidebar that shows which Claude is working, blocked or done. Run `herdr` in its own WezTerm tab (not inside tmux: both use the `C-t` prefix).
+
+- Install: download `herdr-macos-aarch64` from the [GitHub releases](https://github.com/ogulcancelik/herdr/releases) into `~/.local/bin/herdr`, then `herdr integration install claude`. Update with `herdr update`.
+- [claude-notify.sh](.config/herdr/claude-notify.sh) is a Claude Code `Notification`/`Stop` hook: add it to `~/.claude/settings.json` to get a WezTerm notification when a Claude in another pane needs you or finishes.
 
 | Key | Action |
 | --- | ------ |
-| `prefix + y` | Open Claude for the current directory |
-| `prefix + r` | Reopen the popup used last, on the Claude that was showing |
-| `prefix + F` | Same as `prefix + r`, but full size; inside a popup, toggles full and normal size |
-| `prefix + d` | Hide the popup; Claude keeps running |
-| `prefix + u` | Picker of every running Claude with its status (`enter` jump, `ctrl-x` kill, `ctrl-y` copy its location). Picking one opens it in the popup right where you are, without switching tmux session |
-
-- Each tmux session gets one popup session, keyed by the directory the tmux session started in (e.g. the `LoanBud` session → `loanbud-hq`). Inside it, every directory you open Claude from gets its own window — switch with `prefix + n/p/w`. Driven by [.config/tmux/claude-popup.sh](.config/tmux/claude-popup.sh), which overrides the plugin's `y`. [.config/tmux/claude-pick.sh](.config/tmux/claude-pick.sh) handles `enter` in the picker, so picking a Claude doesn't switch session.
-- [.config/tmux/claude.sh](.config/tmux/claude.sh) drops to a shell when Claude exits, so the popup survives; run `claude` again, or `exit` to close it.
-- The optional Claude Code plugin (`/plugin install tmux-claude-hatch@tmux-claude-hatch`) rings the bell when Claude needs you, which highlights the window you launched it from.
+| `prefix + o` | Jump to the Claude that needs you ([jump-attention.sh](.config/herdr/jump-attention.sh)) |
+| `prefix + w` | Navigate workspaces (`j`/`k`) and panes (`ctrl+j`/`ctrl+k`, `h`/`l`) |
+| `prefix + g` | Go to any agent or terminal (`/` to search) |
+| `prefix + v` / `prefix + minus` | Split right / down |
+| `prefix + shift+n` / `prefix + shift+g` | New workspace / new git worktree workspace |
+| `prefix + q` | Detach; everything keeps running |
+| `prefix + ?` | Show every binding |
 
 ## Lazygit
 

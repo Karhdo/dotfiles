@@ -79,22 +79,22 @@ Follow these for every change under `.config/nvim/`; existing files are the refe
 
 Prefix is remapped to **`C-t`** (not default `C-b`). Plugin manager is **tpm** at `~/.tmux/plugins/tpm/`; reload config with `prefix + R`.
 
-Claude Code runs in popups via the **tmux-claude-hatch** plugin, launched with `--dangerously-skip-permissions` (`@claude_args`). `.config/tmux/claude-popup.sh` (bound to `y`, overriding the plugin's `y`, so the bindings must stay after the tpm `run` line) keeps one popup session per outer tmux session, keyed by its start dir (`#{session_path}`, e.g. the `LoanBud` session → `loanbud-hq`). Inside it each directory gets its own window (tagged `@claude_dir`) running Claude in the pane's current dir. `@claude_command` points at `.config/tmux/claude.sh`, which drops to a shell when Claude exits so the popup's session survives (`exit` closes it); `.config/tmux/claude-recent.sh` (`r`, and `F` with `--full`) reattaches whichever popup session was attached last, which shows the window it was left on; inside a popup, `F` closes it and reopens it on the terminal's client at the other size. Piped calls to `claude.sh`, such as the picker's `claude agents --json` fallback, pass straight through. The popup scripts share `.config/tmux/claude-lib.sh` (sourced, not executable); tmux's `=name` exact-match target only works for some commands (`has-session`, `list-windows`, `new-window`), not for `set-option`, `show-options` or `list-clients`.
-
-The picker (`u`) is the plugin's, but its `enter` is rebound through `@claude_fzf_options` to `.config/tmux/claude-pick.sh`. That clears `@claude_parent` (the terminal the plugin would switch; `list.sh` sets it again on the next `u`) and hands the row back, so the plugin opens the chosen Claude in the popup over the current window instead of switching to the session that launched it. Claudes in ordinary panes keep the plugin's jump to the pane. Don't attach from inside fzf's `become` instead: tmux rejects `/dev/tty` as a terminal and the popup comes up blank.
-
 | Key | Action |
 |---|---|
-| `prefix + y` | Open/reattach Claude for the current dir in the tmux session's popup |
-| `prefix + r` | Reopen the popup used last (any session, any dir) on the Claude that was showing when it was hidden |
-| `prefix + F` | Same as `prefix + r`, but the popup opens full size; inside an open popup, toggles it between full and normal size |
-| `prefix + u` | fzf picker of all running Claudes with status; picking one opens it in the popup over the current window, without switching session |
-| `prefix + d` | Hide the popup; Claude keeps running |
 | `prefix + N` | Renumber windows (`renumber-windows on` already does this on close) |
 
 The status bar theme **tmux-tokyo-night is pinned to `v1.11.0`** (`#v1.11.0` in `.tmux.conf`; v5+ is a rewrite with a different look and extra key bindings). tpm only honours that pin on a fresh install — its updater just runs `git pull` — so the local checkout also has its `origin` remote removed, which makes `prefix + U` fail for that plugin instead of upgrading it. Don't re-add the remote or run tpm updates on it.
 
 `source-file` only adds or overrides bindings; after removing or renaming a `bind-key`, also `tmux unbind-key -T prefix <key>` in the running server.
+
+### herdr (`.config/herdr/`)
+
+Claude Code runs in **herdr** (an agent multiplexer, herdr.dev), not in tmux. It is installed from the GitHub release binary into `~/.local/bin/herdr` and updated with `herdr update`; `brew install herdr` builds LLVM from source for `zig@0.16` and takes over an hour. `~/.config` is this repo's `.config`, and herdr writes logs and session state next to its config, so `.gitignore` tracks only `config.toml` and the two scripts.
+
+- Prefix is **`ctrl+t`**, the same as tmux, so herdr runs in its own WezTerm tab, never inside tmux. In navigate mode (`prefix+w`), `j`/`k` move between workspaces and `ctrl+j`/`ctrl+k` between panes.
+- `prefix+o` runs `jump-attention.sh`, which focuses a Claude that is `blocked` (else `done`), read from `herdr agent list`. herdr's own `open_notification_target` never jumped reliably, so it sits on `prefix+shift+o`.
+- Notifications go through WezTerm (`[ui.toast] delivery = "terminal"`); `terminal-notifier` cannot get notification permission on this macOS. `claude-notify.sh` is a Claude Code `Notification`/`Stop` hook (registered in `~/.claude/settings.json`, outside the repo) that sends a short notice (icon + repo name) when a Claude in an unfocused herdr pane needs you or finishes. It exits outside herdr.
+- `herdr integration install claude` adds a `SessionStart` hook so herdr can resume Claude sessions after a server restart. After editing the config, `herdr config check` then `herdr server reload-config`.
 
 ## Common tasks
 

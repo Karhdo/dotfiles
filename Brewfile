@@ -22,7 +22,7 @@ brew "fnm"         # Node version manager (auto-switch on cd)
 brew "zoxide"      # smarter cd
 brew "direnv"      # per-directory env (GH_TOKEN per workspace)
 brew "gnupg"       # GPG (commit signing trust)
-brew "jq"          # JSON parsing (tmux-claude-hatch)
+brew "jq"          # JSON parsing (herdr scripts in .config/herdr)
 
 # --- Containers (Colima instead of Docker Desktop) ---
 brew "colima"                    # Linux VM running the Docker engine: colima start / stop
