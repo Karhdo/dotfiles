@@ -3,6 +3,9 @@
 local ensure_installed = {
 	'dockerfile',
 	'go',
+	'gomod',
+	'gosum',
+	'gowork',
 	'java',
 	'javascript',
 	'json',

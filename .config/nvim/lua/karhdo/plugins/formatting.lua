@@ -71,6 +71,8 @@ return {
 			python = { 'ruff_format' },
 			java = { 'google-java-format' },
 			kotlin = { 'ktlint' },
+			-- goimports also formats like gofmt.
+			go = { 'goimports' },
 		},
 		formatters = {
 			ktlint = {

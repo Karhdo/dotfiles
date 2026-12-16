@@ -134,6 +134,7 @@ Requires [Neovim](https://neovim.io/) **>= 0.11** (tested on 0.12.2).
 - Plugin manager: [lazy.nvim](https://github.com/folke/lazy.nvim) — specs auto-imported from [.config/nvim/lua/karhdo/plugins/](.config/nvim/lua/karhdo/plugins/).
 - LSP tooling via [mason.nvim](https://github.com/williamboman/mason.nvim); formatters via [conform.nvim](https://github.com/stevearc/conform.nvim); linters via [nvim-lint](https://github.com/mfussenegger/nvim-lint).
 - Java/Kotlin: [nvim-jdtls](https://github.com/mfussenegger/nvim-jdtls) (`jdtls`) + `kotlin_lsp`, needs `openjdk@21` (step 8). `kotlin_lsp` is installed by hand — see [Kotlin LSP](#kotlin-lsp).
+- Go: `gopls` (with staticcheck) and `goimports` from Mason; Mason builds gopls with `go install`, so `go` must be installed.
 - Leader keys: `,` (global), `<space>` (local). Format buffer: `<leader><leader>f`.
 - Lua style: tabs, single quotes (see [stylua.toml](.config/nvim/stylua.toml)); full conventions for plugins and keymaps are in [CLAUDE.md](CLAUDE.md#neovim-conventions).
 

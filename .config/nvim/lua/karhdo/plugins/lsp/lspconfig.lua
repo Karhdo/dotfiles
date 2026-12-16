@@ -87,6 +87,22 @@ local servers = {
 			},
 		},
 	},
+	gopls = {
+		settings = {
+			gopls = {
+				staticcheck = true,
+				-- gopls ships every inlay hint category switched off.
+				hints = {
+					assignVariableTypes = true,
+					compositeLiteralFields = true,
+					constantValues = true,
+					functionTypeParameters = true,
+					parameterNames = true,
+					rangeVariableTypes = true,
+				},
+			},
+		},
+	},
 	tailwindcss = { root_dir = tailwind_root_dir },
 	-- Fall back to the git root so plain .sql files get checked too.
 	postgres_lsp = {

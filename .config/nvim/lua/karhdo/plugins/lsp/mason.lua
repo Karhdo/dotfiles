@@ -27,6 +27,7 @@ return {
 					'codespell',
 					'google-java-format',
 					'ktlint',
+					'goimports',
 					-- Used by bashls for diagnostics.
 					'shellcheck',
 					-- JetBrains builds are EAP and stop starting (exit code 7) after a few months.
@@ -68,6 +69,7 @@ return {
 			'postgres_lsp',
 			'texlab',
 			'marksman',
+			'gopls',
 		},
 		-- jdtls is started by nvim-jdtls (jdtls.lua).
 		automatic_enable = {
