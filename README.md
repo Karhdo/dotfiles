@@ -192,7 +192,8 @@ Claude Code runs in [herdr](https://herdr.dev), an agent multiplexer with a side
 | `prefix + o` | Jump to the Claude that needs you ([jump-attention.sh](.config/herdr/jump-attention.sh)) |
 | `prefix + w` | Navigate workspaces (`j`/`k`) and panes (`ctrl+j`/`ctrl+k`, `h`/`l`) |
 | `prefix + g` | Go to any agent or terminal (`/` to search) |
-| `prefix + v` / `prefix + minus` | Split right / down |
+| `prefix + %` / `prefix + "` | Split right / down, as in tmux |
+| `prefix + [` | Copy mode: scroll and select output with vim keys |
 | `prefix + shift+n` / `prefix + shift+g` | New workspace / new git worktree workspace |
 | `prefix + q` | Detach; everything keeps running |
 | `prefix + ?` | Show every binding |

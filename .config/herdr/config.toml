@@ -10,6 +10,9 @@ navigate_workspace_down = "j"
 navigate_pane_up = "ctrl+k"
 navigate_pane_down = "ctrl+j"
 open_notification_target = "prefix+shift+o"
+copy_mode = "prefix+["
+split_vertical = "prefix+percent"
+split_horizontal = "prefix+double_quote"
 
 [[keys.command]]
 key = "prefix+o"
