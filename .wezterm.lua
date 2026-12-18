@@ -13,6 +13,8 @@ config.enable_tab_bar = false
 config.window_decorations = "RESIZE"
 
 config.color_scheme = "Tokyo Night"
+-- Moshi's Tokyo Night selection color; the rest of the built-in scheme already matches Moshi.
+config.colors = { selection_bg = "#33467c" }
 
 -- A wallpaper under a dark overlay instead of window transparency, which showed the apps behind.
 local function file_exists(path)

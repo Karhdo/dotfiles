@@ -3,6 +3,9 @@ onboarding = false
 [theme]
 name = "tokyo-night"
 
+[theme.custom]
+selection_bg = "#33467c"
+
 [keys]
 prefix = "ctrl+t"
 navigate_workspace_up = "k"
